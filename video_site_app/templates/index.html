@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}视频首页{% endblock %}
+{% block content %}
+  <h1>最新视频</h1>
+  {% if videos %}
+    {% for video in videos %}
+      <div class="card">
+        <h3>{{ video['title'] }}</h3>
+        <p>作者：{{ video['username'] }} | 上传时间：{{ video['created_at'] }}</p>
+        <video controls>
+          <source src="{{ url_for('uploaded_file', filename=video['filename']) }}" />
+          你的浏览器不支持 video 标签。
+        </video>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="card">
+      还没有视频，快来上传第一条吧！
+    </div>
+  {% endif %}
+{% endblock %}
