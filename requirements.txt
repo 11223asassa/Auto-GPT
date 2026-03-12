@@ -52,3 +52,5 @@ pytest-integration
 pytest-mock
 vcrpy
 pytest-recording
+
+flask>=3.0.0
